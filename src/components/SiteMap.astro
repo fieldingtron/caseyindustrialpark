@@ -1,0 +1,26 @@
+---
+// Schematic redrawn from the old space availability image. Not to scale.
+const bays = [
+	{ n: 3, x: 20, y: 20, w: 660 },
+	{ n: 4, x: 60, y: 70, w: 620 },
+	{ n: 5, x: 60, y: 110, w: 620 },
+	{ n: 6, x: 60, y: 150, w: 620 },
+	{ n: 7, x: 60, y: 190, w: 620 },
+];
+const open = [3, 7];
+---
+<svg class="site-map" viewBox="0 0 700 285" role="group" aria-label="Diagram of Bays 3 to 7. Bays 3 and 7 are for lease.">
+	{bays.map((b) => {
+		const h = b.n === 3 ? 50 : 40;
+		const shape = (
+			<g class={open.includes(b.n) ? 'open' : 'closed'}>
+				<rect x={b.x} y={b.y} width={b.w} height={h} />
+				<text x="370" y={b.y + h / 2 + 7} text-anchor="middle">{open.includes(b.n) ? `Bay ${b.n}, for lease` : b.n}</text>
+			</g>
+		);
+		return open.includes(b.n) ? <a href={`/space/bay${b.n}/`} aria-label={`Bay ${b.n}, for lease`}>{shape}</a> : shape;
+	})}
+	<text class="note" x="60" y="262">West end</text>
+	<text class="note" x="680" y="262" text-anchor="end">East end</text>
+	<text class="note" x="370" y="262" text-anchor="middle">Not to scale</text>
+</svg>

@@ -2,12 +2,12 @@ import type { Collection } from "tinacms";
 
 export const BlogCollection: Collection = {
   name: "blog",
-  label: "Buildings & Blogs",
+  label: "Bays for Lease",
   path: "src/content/blog",
   format: "mdx",
   ui: {
     router({ document }) {
-      return `/blog/${document._sys.filename}`;
+      return `/space/${document._sys.filename}`;
     },
   },
   fields: [
@@ -30,6 +30,56 @@ export const BlogCollection: Collection = {
       label: "Hero / Social Image",
       description: "Image used for social sharing (OpenGraph/Twitter).",
       type: "image",
+    },
+    {
+      name: "tagline",
+      label: "Tagline",
+      type: "string",
+      ui: { component: "textarea" },
+    },
+    {
+      name: "keyFacts",
+      label: "Key Facts",
+      type: "object",
+      list: true,
+      ui: { itemProps: (item) => ({ label: item?.value || "Fact" }) },
+      fields: [
+        { name: "value", label: "Value", type: "string" },
+        { name: "label", label: "Label", type: "string" },
+      ],
+    },
+    { name: "availability", label: "Availability", type: "string" },
+    {
+      name: "specs",
+      label: "Specifications",
+      type: "object",
+      list: true,
+      ui: { itemProps: (item) => ({ label: item?.heading || "Group" }) },
+      fields: [
+        { name: "heading", label: "Heading", type: "string" },
+        {
+          name: "rows",
+          label: "Rows",
+          type: "object",
+          list: true,
+          ui: { itemProps: (item) => ({ label: item?.label || "Row" }) },
+          fields: [
+            { name: "label", label: "Label", type: "string" },
+            { name: "value", label: "Value", type: "string" },
+          ],
+        },
+      ],
+    },
+    {
+      name: "gallery",
+      label: "Photo Gallery",
+      type: "object",
+      list: true,
+      ui: { itemProps: (item) => ({ label: item?.alt || "Photo" }) },
+      fields: [
+        { name: "src", label: "Photo", type: "image" },
+        { name: "alt", label: "Caption", type: "string" },
+      ],
     },
     {
       name: "body",

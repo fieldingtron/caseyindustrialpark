@@ -2,7 +2,6 @@ import React from 'react';
 import { tinaField, useTina } from "tinacms/dist/react";
 import type { BlogQuery, BlogQueryVariables } from '../__generated__/types';
 import { TinaMarkdown } from 'tinacms/dist/rich-text'
-import FormattedDate from '../../src/components/react/FormattedDate.tsx';
 
 
 type Props = {
@@ -11,7 +10,7 @@ type Props = {
 	query: string;
 }
 
-export default function AdminBlogPost(props: Props) {
+export default function Bay(props: Props) {
 	const { data } = useTina({
 		query: props.query,
 		variables: props.variables,
@@ -49,7 +48,7 @@ export default function AdminBlogPost(props: Props) {
 	};
 
 	return (
-		<article onClick={handleArticleClick}>
+		<article className="wrap wide" onClick={handleArticleClick}>
 			<style>{`
 				article img {
 					cursor: pointer;
@@ -59,9 +58,47 @@ export default function AdminBlogPost(props: Props) {
 					transform: scale(1.02);
 				}
 			`}</style>
-			<h1 data-tina-field={tinaField(blog, "title")} >{blog.title}</h1>
+			<header className="bay-head">
+				<div>
+					<h1 data-tina-field={tinaField(blog, "title")}>{blog.title}</h1>
+					<p className="lead-text" data-tina-field={tinaField(blog, "tagline")}>{blog.tagline}</p>
+					<p className="availability" data-tina-field={tinaField(blog, "availability")}>{blog.availability}</p>
+					<div className="actions">
+						<a className="btn-main" href="#tour">Request a tour</a>
+						<button type="button" className="btn-line" onClick={() => window.print()}>Print spec sheet</button>
+					</div>
+				</div>
+				{blog.heroImage && <img src={blog.heroImage} alt={`Inside ${blog.title}`} />}
+			</header>
+			<dl className="facts">
+				{blog.keyFacts?.map((f, i) => (
+					<div key={i} data-tina-field={f ? tinaField(f) : undefined}><dd>{f?.value}</dd><dt>{f?.label}</dt></div>
+				))}
+			</dl>
+			<h2>Specifications</h2>
+			<div className="spec-groups">
+				{blog.specs?.map((g, i) => (
+					<table className="specs" key={i} data-tina-field={g ? tinaField(g) : undefined}>
+						<caption>{g?.heading}</caption>
+						<tbody>
+							{g?.rows?.map((r, j) => (
+								<tr key={j}><th scope="row">{r?.label}</th><td>{r?.value}</td></tr>
+							))}
+						</tbody>
+					</table>
+				))}
+			</div>
 			<div data-tina-field={tinaField(blog, "body")}>
 				<TinaMarkdown content={blog.body} />
+			</div>
+			<h2 className="no-print">Photos</h2>
+			<div className="gallery no-print">
+				{blog.gallery?.map((p, i) => (
+					<figure key={i} data-tina-field={p ? tinaField(p) : undefined}>
+						<img src={p?.src || ""} alt={p?.alt || ""} loading="lazy" />
+						<figcaption>{p?.alt}</figcaption>
+					</figure>
+				))}
 			</div>
 			{blog.blocks &&
 				blog.blocks.map((block, i) => {

@@ -1,12 +1,13 @@
 ---
-
 import BaseLayout from '../layouts/BaseLayout.astro';
 import client from '../../tina/__generated__/client';
-import HomePage from "../../tina/pages/HomePage.tsx";
-const data = await client.queries.page({relativePath: "home.mdx"});
+import HomePage from '../../tina/pages/HomePage.tsx';
+import { getBays } from '../lib/bays';
 
+const data = await client.queries.page({ relativePath: 'home.mdx' });
+const bays = await getBays();
 ---
 
-<BaseLayout>
-  <HomePage {...data} client:tina />
+<BaseLayout description={data.data.page.description} image={data.data.page.heroImage}>
+  <HomePage {...data} bays={bays} client:tina />
 </BaseLayout>

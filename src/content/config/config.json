@@ -1,80 +1,37 @@
 {
   "seo": {
-    "title": "Casey Industrial Park | Crane-Served Industrial Space for Lease near Youngstown, OH",
-    "description": "Casey Industrial Park offers heavy industrial, warehouse, and crane-served manufacturing space for lease in Campbell, OH, minutes from downtown Youngstown. Rail access, heavy electrical power, natural gas, and overhead cranes available.",
+    "title": "Casey Industrial Park | Heavy industrial space for lease near Youngstown, Ohio",
+    "description": "Two crane-served heavy industrial bays for lease at Casey Industrial Park near Youngstown, Ohio.",
     "siteOwner": "Casey Industrial Park"
   },
   "nav": [
     {
-      "title": "Site Info",
-      "subItems": [
-        {
-          "title": "Site Utilities",
-          "link": "/utilities/"
-        },
-        {
-          "title": "Driving Directions",
-          "link": "/directions/"
-        }
-      ]
+      "title": "Available space",
+      "link": "/space/"
     },
     {
-      "title": "Space Available",
-      "subItems": [
-        {
-          "title": "Overview",
-          "link": "/space/"
-        },
-        {
-          "title": "Bay 7",
-          "link": "/blog/bay7/"
-        }
-      ]
+      "title": "Bay 3",
+      "link": "/space/bay3/"
     },
     {
-      "title": "Maps",
-      "subItems": [
-        {
-          "title": "Overview Maps",
-          "link": "/maps/"
-        },
-        {
-          "title": "Area Map",
-          "link": "/areamap/"
-        },
-        {
-          "title": "Local Map",
-          "link": "/localmap/"
-        },
-        {
-          "title": "Street Map",
-          "link": "/streetmap/"
-        }
-      ]
+      "title": "Bay 7",
+      "link": "/space/bay7/"
     },
     {
-      "title": "News",
-      "subItems": [
-        {
-          "title": "News Releases",
-          "link": "/news/"
-        },
-        {
-          "title": "Useful Links",
-          "link": "/links/"
-        }
-      ]
+      "title": "Location",
+      "link": "/location/"
     },
     {
-      "title": "Directions",
-      "link": "/directions/"
+      "title": "Contact",
+      "link": "/contact/"
     }
   ],
-  "contactLinks": [
-    {
-      "title": "Email",
-      "link": "/contact/",
-      "icon": "TbMail"
-    }
-  ]
+  "contactLinks": [],
+  "contact": {
+    "name": "Connor Leemhuis",
+    "cell": "412-525-4040",
+    "office": "412-963-1111",
+    "officeExt": "15",
+    "email": "cleemhuis@caseyusa.com"
+  }
 }
