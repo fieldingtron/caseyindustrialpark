@@ -10,6 +10,7 @@ export default defineConfig({
 	site: process.env.SITE_URL || 'https://www.caseyindustrialpark.com',
 	// Old addresses from before the site became Bay 3 and Bay 7 only.
 	redirects: {
+	  "/home": "/",
 	  "/space": "/",
 	  "/blog/building1": "/",
 	  "/blog/building2": "/",
