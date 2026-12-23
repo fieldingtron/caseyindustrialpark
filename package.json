@@ -4,7 +4,7 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "tinacms dev -c \"astro dev\"",
-    "build": "tinacms build --content=local --skip-cloud-checks -c \"astro build\"",
+    "build": "NODE_OPTIONS=--max-old-space-size=4096 tinacms build --content=local --skip-cloud-checks -c \"astro build\"",
     "build:local": "tinacms build --content=local && astro build",
     "preview": "astro preview",
     "astro": "astro"
