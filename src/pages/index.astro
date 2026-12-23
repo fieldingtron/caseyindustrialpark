@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import client from '../../tina/__generated__/client';
 import HomePage from '../../tina/pages/HomePage.tsx';
+import SiteMap from '../components/SiteMap.astro';
 import { getBays } from '../lib/bays';
 
 const data = await client.queries.page({ relativePath: 'home.mdx' });
@@ -10,4 +11,8 @@ const bays = await getBays();
 
 <BaseLayout description={data.data.page.description} image={data.data.page.heroImage}>
   <HomePage {...data} bays={bays} client:tina />
+  <section class="wrap section map-section">
+    <h2>Where the bays are</h2>
+    <SiteMap />
+  </section>
 </BaseLayout>
