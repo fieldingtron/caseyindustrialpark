@@ -204,8 +204,6 @@ main.wide, article.wide { max-width: 1160px; width: 100%; padding: 3rem 24px; }
 .site-nav .nav-link { color: #dfe4e8; font-size: 1rem; padding-inline: 12px !important; }
 .site-nav .nav-link:hover, .site-nav .nav-link[aria-current] { color: #fff; }
 .site-nav .nav-link[aria-current] { box-shadow: inset 0 -3px var(--crane); }
-.nav-call { margin-left: auto; color: var(--crane); font-weight: 600; font-size: 1rem; text-decoration: none; white-space: nowrap; }
-.nav-call:hover { color: #fff; }
 .btn-main, .btn-line { display: inline-block; padding: 11px 20px; border-radius: 4px; font: 600 1rem 'Barlow', sans-serif; text-decoration: none; border: 2px solid var(--crane); }
 .btn-main { background: var(--crane); color: #1b1f23; }
 .btn-main:hover { background: #ffc93f; color: #1b1f23; }
@@ -231,7 +229,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 .bay-card dt { font-size: .9rem; font-weight: 600; }
 .bay-card dd { margin: 0; }
 .more { margin-top: auto; color: var(--accent); font-weight: 600; text-decoration: underline; }
-.park { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; border-top: 1px solid var(--rule); }
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 24px; margin: 0; }
 .facts div { display: flex; flex-direction: column; border-top: 4px solid var(--crane); padding-top: 10px; }
 .facts dd { font-size: 2rem; line-height: 1.1; margin: 0; color: var(--steel); }
@@ -246,16 +243,28 @@ article .facts { margin-top: 2.5rem; }
 .gallery figure { margin: 0; }
 .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
 .gallery figcaption { font-size: .95rem; padding-top: 6px; }
-#bays { scroll-margin-top: 64px; }
 .map-section { border-top: 1px solid var(--rule); }
-.site-map { width: 100%; max-width: 900px; height: auto; display: block; margin-top: 1rem; }
-.site-map rect { stroke: #6d7882; stroke-width: 1.5; }
-.site-map .closed rect { fill: var(--pale); }
-.site-map .open rect { fill: var(--crane); }
-.site-map a:hover rect { fill: #ffc93f; }
-.site-map text { font: 500 16px 'Barlow', sans-serif; fill: #4d5760; }
-.site-map .open text { font-weight: 600; font-size: 19px; fill: #1b1f23; }
-.site-map .note { font-size: 14px; }
+.map { margin: 1rem 0; }
+.map svg { width: 100%; height: auto; display: block; border-radius: 4px; }
+.map figcaption { font-size: .9rem; padding-top: 6px; }
+.map text { font-family: 'Barlow', sans-serif; font-weight: 600; }
+.aerial polygon { fill: var(--crane); fill-opacity: .5; stroke: var(--crane); stroke-width: 3; }
+.aerial a:hover polygon { fill-opacity: .7; }
+.aerial .tag { fill: var(--steel); }
+.aerial a { text-decoration: none; }
+.aerial text { fill: #fff; font-size: 24px; }
+.region .road { fill: none; stroke: var(--crane); stroke-linejoin: round; stroke-linecap: round; }
+.region .main { stroke-width: 5; }
+.region .more { stroke-width: 2.5; stroke-opacity: .8; }
+.region .shield rect { fill: #1d4f91; stroke: #fff; stroke-width: 1.5; }
+.region .shield text { fill: #fff; font-size: 16px; }
+.region .city circle { fill: #fff; stroke: var(--steel); stroke-width: 2; }
+.region .city text { fill: #fff; font-size: 17px; paint-order: stroke; stroke: #14191e; stroke-width: 4px; }
+.region .city.big text { font-size: 25px; }
+.region .pin > path { fill: var(--crane); stroke: #14191e; stroke-width: 1.5; }
+.region .pin > circle { fill: #14191e; }
+.region .pin rect { fill: var(--crane); }
+.region .pin text { fill: #1b1f23; font-size: 23px; }
 .contact-band { background: var(--steel); color: #e8ecef; padding-block: 48px; scroll-margin-top: 64px; }
 .contact-band h2 { color: #fff; margin-top: 0; }
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
@@ -265,10 +274,15 @@ article .facts { margin-top: 2.5rem; }
 .contact-band dd { margin: 0; }
 .contact-band dd a { color: #fff; font-weight: 600; }
 .site-footer { background: #151a1f; color: #b9c1c8; font-size: .95rem; padding-block: 20px; }
-@media (max-width: 991px) { .nav-call { display: block; padding: 10px 12px 14px; } }
 @media (max-width: 800px) {
-  .hero-grid, .bay-head, .bay-cards, .park, .contact-grid { grid-template-columns: 1fr; gap: 24px; }
+  .hero-grid, .bay-head, .bay-cards, .contact-grid { grid-template-columns: 1fr; gap: 24px; }
   main.wide, article.wide { padding-block: 2rem; }
+  .map svg.region { aspect-ratio: 1; }
+  .map svg.aerial { aspect-ratio: 1.15; }
+  .aerial .tag + text { font-size: 30px; }
+  .region .shield text { font-size: 20px; }
+  .region .city text { font-size: 22px; }
+  .region .city.big text { font-size: 30px; }
   .spec-groups { columns: 1; }
 }
 @media print {

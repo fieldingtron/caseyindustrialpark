@@ -28,13 +28,12 @@ const HomePage = (props: Props) => {
 						<p className="lead-text" data-tina-field={tinaField(page, "tagline")}>{page.tagline}</p>
 						<div className="actions">
 							<a className="btn-main" href="#tour">Request a tour</a>
-							<a className="btn-line" href="#bays">See the two bays</a>
 						</div>
 					</div>
 					<img src={page.heroImage || ""} alt="Overhead crane and the open length of Bay 7" data-tina-field={tinaField(page, "heroImage")} />
 				</div>
 			</section>
-			<section className="wrap section" id="bays">
+			<section className="wrap section">
 				<h2>Two bays for lease</h2>
 				<div className="bay-cards">
 					{props.bays.map((bay) => (
@@ -54,16 +53,8 @@ const HomePage = (props: Props) => {
 					))}
 				</div>
 			</section>
-			<section className="wrap section park">
-				<div data-tina-field={tinaField(page, "body")}>
-					<TinaMarkdown content={page.body} />
-					<a href="/location/">Map and truck directions</a>
-				</div>
-				<dl className="facts">
-					{page.keyFacts?.map((f, i) => (
-						<div key={i} data-tina-field={f ? tinaField(f) : undefined}><dd>{f?.value}</dd><dt>{f?.label}</dt></div>
-					))}
-				</dl>
+			<section className="wrap section map-section" data-tina-field={tinaField(page, "body")}>
+				<TinaMarkdown content={page.body} />
 			</section>
 		</main>
 	)
