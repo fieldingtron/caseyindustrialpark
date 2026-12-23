@@ -2,7 +2,7 @@
 import { type CollectionEntry, getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro"
 import client from "../../../tina/__generated__/client";
-import AdminBlogPost from "../../../tina/pages/AdminBlogPost";
+import Bay from "../../../tina/pages/Bay";
 
 export async function getStaticPaths() {
 	const posts = await getCollection("blog");
@@ -23,6 +23,11 @@ const { post, getTinaProps } = Astro.props;
 const tinaProps = await getTinaProps();
 ---
 
-<BaseLayout title={tinaProps.title}>
-	<AdminBlogPost {...tinaProps} client:load/>
+<BaseLayout
+	title={tinaProps.data.blog.title}
+	description={tinaProps.data.blog.description}
+	image={tinaProps.data.blog.heroImage}
+	subject={`Tour request: ${tinaProps.data.blog.title}, Casey Industrial Park`}
+>
+	<Bay {...tinaProps} client:load/>
 </BaseLayout>

@@ -1,0 +1,21 @@
+---
+import config from '../content/config/config.json';
+const { subject = 'Tour request: Casey Industrial Park' } = Astro.props;
+const c = config.contact;
+const digits = (n: string) => '+1' + n.replace(/\D/g, '');
+const mail = `mailto:${c.email}?subject=${encodeURIComponent(subject)}`;
+---
+<section class="contact-band" id="tour">
+	<div class="wrap contact-grid">
+		<div>
+			<h2>Request a tour</h2>
+			<p>{c.name}, leasing contact</p>
+			<a class="btn-main" href={mail}>Email to request a tour</a>
+		</div>
+		<dl>
+			<div><dt>Cell</dt><dd><a href={`tel:${digits(c.cell)}`}>{c.cell}</a></dd></div>
+			<div><dt>Office</dt><dd><a href={`tel:${digits(c.office)},${c.officeExt}`}>{c.office} ext. {c.officeExt}</a></dd></div>
+			<div><dt>Email</dt><dd><a href={mail}>{c.email}</a></dd></div>
+		</dl>
+	</div>
+</section>

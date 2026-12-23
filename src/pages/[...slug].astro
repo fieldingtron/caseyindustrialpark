@@ -6,7 +6,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 export async function getStaticPaths() {
 	const page = await getCollection("page");
-	return page.map((p) => ({
+	// Home and contact have their own page files.
+	return page.filter((p) => !["home", "contact"].includes(p.id)).map((p) => ({
 		params: { slug: p.id },
 		props: {
 			getTinaProps: async () =>
@@ -21,7 +22,7 @@ const { getTinaProps } = Astro.props;
 const data = await getTinaProps();
 ---
 
-<BaseLayout title={data.data.page.title} description={data.data.page.seoDescription}>
+<BaseLayout title={data.data.page.title} description={data.data.page.description} image={data.data.page.heroImage}>
   <Page {...data} client:load />
 </BaseLayout>
 

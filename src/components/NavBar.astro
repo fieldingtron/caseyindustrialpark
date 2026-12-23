@@ -1,33 +1,17 @@
 ---
 import config from '../content/config/config.json';
-const navItems = config.nav;
+const path = Astro.url.pathname.replace(/\/?$/, '/');
 ---
-
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
-	<div class="container">
+<nav class="navbar navbar-expand-lg navbar-dark site-nav fixed-top">
+	<div class="wrap nav-inner">
 		<a class="navbar-brand" href="/">Casey Industrial Park</a>
-		<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+		<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteNav" aria-controls="siteNav" aria-expanded="false" aria-label="Toggle navigation">
 			<span class="navbar-toggler-icon"></span>
 		</button>
-		<div class="collapse navbar-collapse" id="navbarNavDropdown">
+		<div class="collapse navbar-collapse" id="siteNav">
 			<ul class="navbar-nav">
-				{navItems && navItems.map((item) => (
-					item.subItems && item.subItems.length > 0 ? (
-						<li class="nav-item dropdown">
-							<a class="nav-link dropdown-toggle" href="#" id={`dropdown-${item.title.replace(/\s+/g, '')}`} role="button" data-bs-toggle="dropdown" aria-expanded="false">
-								{item.title}
-							</a>
-							<ul class="dropdown-menu" aria-labelledby={`dropdown-${item.title.replace(/\s+/g, '')}`}>
-								{item.subItems.map((subItem) => (
-									<li><a class="dropdown-item" href={subItem.link}>{subItem.title}</a></li>
-								))}
-							</ul>
-						</li>
-					) : (
-						<li class="nav-item">
-							<a class="nav-link" href={item.link}>{item.title}</a>
-						</li>
-					)
+				{config.nav.map((item) => (
+					<li class="nav-item"><a class="nav-link" href={item.link} aria-current={path === item.link ? 'page' : undefined}>{item.title}</a></li>
 				))}
 			</ul>
 		</div>
