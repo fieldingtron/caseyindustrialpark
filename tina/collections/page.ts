@@ -32,12 +32,6 @@ export const PageCollection: Collection = {
       type: "image",
     },
     {
-      name: "tagline",
-      label: "Tagline",
-      type: "string",
-      ui: { component: "textarea" },
-    },
-    {
       name: "body",
       type: "rich-text",
       isBody: true,

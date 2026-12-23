@@ -22,15 +22,11 @@ const HomePage = (props: Props) => {
 	return (
 		<main className="full">
 			<section className="hero">
-				<div className="wrap hero-grid">
-					<div>
-						<h1 data-tina-field={tinaField(page, "title")}>{page.title}</h1>
-						<p className="lead-text" data-tina-field={tinaField(page, "tagline")}>{page.tagline}</p>
-						<div className="actions">
-							<a className="btn-main" href="#tour">Request a tour</a>
-						</div>
+				<div className="wrap">
+					<h1 data-tina-field={tinaField(page, "title")}>{page.title}</h1>
+					<div className="actions">
+						<a className="btn-main" href="#tour">Request a tour</a>
 					</div>
-					<img src={page.heroImage || ""} alt="Overhead crane and the open length of Bay 7" data-tina-field={tinaField(page, "heroImage")} />
 				</div>
 			</section>
 			<section className="wrap section">
@@ -41,9 +37,8 @@ const HomePage = (props: Props) => {
 							<img src={bay.heroImage || ""} alt={`Inside ${bay.title}`} />
 							<div>
 								<h3>{bay.title}</h3>
-								<p>{bay.tagline}</p>
 								<dl>
-									{["Cranes", "Hook height", "Truck doors"].map((k) => (
+									{["Size", "Cranes", "Hook height", "Floor", "Truck doors"].map((k) => (
 										<div key={k}><dt>{k}</dt><dd>{bay.specs[k]}</dd></div>
 									))}
 								</dl>

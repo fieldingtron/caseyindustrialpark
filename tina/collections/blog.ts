@@ -32,24 +32,6 @@ export const BlogCollection: Collection = {
       type: "image",
     },
     {
-      name: "tagline",
-      label: "Tagline",
-      type: "string",
-      ui: { component: "textarea" },
-    },
-    {
-      name: "keyFacts",
-      label: "Key Facts",
-      type: "object",
-      list: true,
-      ui: { itemProps: (item) => ({ label: item?.value || "Fact" }) },
-      fields: [
-        { name: "value", label: "Value", type: "string" },
-        { name: "label", label: "Label", type: "string" },
-      ],
-    },
-    { name: "availability", label: "Availability", type: "string" },
-    {
       name: "specs",
       label: "Specifications",
       type: "object",

@@ -45,6 +45,8 @@ export const GlobalConfigCollection: Collection = {
       type: "object",
       fields: [
         { name: "name", label: "Name", type: "string" },
+        { name: "company", label: "Company", type: "string" },
+        { name: "address", label: "Office Address", type: "string" },
         { name: "cell", label: "Cell", type: "string" },
         { name: "office", label: "Office Phone", type: "string" },
         { name: "officeExt", label: "Office Extension", type: "string" },

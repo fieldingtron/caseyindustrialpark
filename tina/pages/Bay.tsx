@@ -61,8 +61,6 @@ export default function Bay(props: Props) {
 			<header className="bay-head">
 				<div>
 					<h1 data-tina-field={tinaField(blog, "title")}>{blog.title}</h1>
-					<p className="lead-text" data-tina-field={tinaField(blog, "tagline")}>{blog.tagline}</p>
-					<p className="availability" data-tina-field={tinaField(blog, "availability")}>{blog.availability}</p>
 					<div className="actions">
 						<a className="btn-main" href="#tour">Request a tour</a>
 						<button type="button" className="btn-line" onClick={() => window.print()}>Print spec sheet</button>
@@ -70,11 +68,6 @@ export default function Bay(props: Props) {
 				</div>
 				{blog.heroImage && <img src={blog.heroImage} alt={`Inside ${blog.title}`} />}
 			</header>
-			<dl className="facts">
-				{blog.keyFacts?.map((f, i) => (
-					<div key={i} data-tina-field={f ? tinaField(f) : undefined}><dd>{f?.value}</dd><dt>{f?.label}</dt></div>
-				))}
-			</dl>
 			<h2>Specifications</h2>
 			<div className="spec-groups">
 				{blog.specs?.map((g, i) => (

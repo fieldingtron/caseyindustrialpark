@@ -4,7 +4,7 @@ import Footer from '../components/Footer.astro';
 import NavBar from '../components/NavBar.astro';
 import ContactBand from '../components/ContactBand.astro';
 import config from '../content/config/config.json';
-const { title = config.seo.title, description = config.seo.description, image, subject } = Astro.props;
+const { title = config.seo.title, description = config.seo.description, image, subject, hideContact = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -17,7 +17,7 @@ const { title = config.seo.title, description = config.seo.description, image, s
     <div class="page flex-grow-1">
       <slot />
     </div>
-    <ContactBand subject={subject} />
+    {!hideContact && <ContactBand subject={subject} />}
     <Footer />
   </body>
 </html>
